@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Webdifusora</title>
+<meta name="description" content="A Webdifusora faz sites, aplicativos para celular, sistemas e softwares. Portfólio de Felipe Spencer e Victor Spencer.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plano: papel de parede de água fixo ao fundo, conteúdo em índice numerado,
+     vidro líquido na camada de controle (barra, botões, lente) e nas folhas de leitura. */
+  --gelo:#F3F7FD;      /* fundo */
+  --tinta:#071A3D;     /* texto */
+  --nevoa:#4A5B79;     /* texto de apoio, só em cima de folha */
+  --azul:#0B57F0;      /* logo e ação */
+  --ceu:#6DB6FF;       /* luz da água */
+  --espuma:#FFFFFF;    /* brilho do vidro */
+  --sobre-agua:rgba(7,26,61,.84); /* texto corrido direto sobre o papel de parede */
+  --f-display:"Unbounded","Arial Black","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Onest","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-util:"Martian Mono",ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --largura:1180px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:92px}
+body{margin:0;background:var(--gelo);color:var(--tinta);font:400 17px/1.55 var(--f-texto);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0}
+ol{padding:0;list-style:none}
+a{color:inherit}
+svg{max-width:100%}
+:focus-visible{outline:2.5px solid var(--azul);outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
+#mar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#oficina{position:absolute;width:0;height:0;overflow:hidden}
+.miolo{width:min(var(--largura),100% - 40px);margin-inline:auto}
+
+/* ---------- vidro ---------- */
+.vidro{
+  --fosco:16px;--veu:rgba(255,255,255,.46);--veu2:rgba(255,255,255,.26);
+  position:relative;isolation:isolate;
+  background:linear-gradient(180deg,var(--veu),var(--veu2));
+  -webkit-backdrop-filter:blur(var(--fosco)) saturate(165%);
+  backdrop-filter:blur(var(--fosco)) saturate(165%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(255,255,255,.35),
+    inset 0 0 22px rgba(255,255,255,.28),
+    inset 0 -14px 22px -16px rgba(11,70,190,.2),
+    0 0 0 .5px rgba(7,26,61,.12),
+    0 2px 5px rgba(7,40,110,.08),
+    0 16px 36px -14px rgba(7,40,110,.28);
+}
+.vidro::before{ /* brilho que acompanha o ponteiro */
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--px,50%) var(--py,0%),rgba(255,255,255,.5),transparent 65%);
+}
+.vidro:hover::before{opacity:1}
+.vidro::after{ /* aro especular: mais luz em cima à esquerda e embaixo à direita */
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.3) 78%,rgba(255,255,255,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+
+/* ---------- botões ---------- */
+.botao{
+  --fosco:8px;--veu:rgba(255,255,255,.5);--veu2:rgba(255,255,255,.3);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;
+  font:500 16px/1 var(--f-texto);color:var(--tinta);text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:transform .22s cubic-bezier(.3,1.4,.5,1);
+}
+.botao:hover{transform:scale(1.035)}
+.botao:active{transform:scale(.97)}
+.botao.azul{--veu:rgba(38,118,255,.9);--veu2:rgba(11,87,240,.95);color:#fff}
+.botao:focus-visible{border-radius:999px}
+
+/* ---------- barra ---------- */
+.barra{
+  --fosco:14px;--veu:rgba(255,255,255,.54);--veu2:rgba(255,255,255,.36);
+  position:fixed;z-index:40;top:14px;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);
+  display:flex;align-items:center;gap:2px;height:58px;padding:0 9px 0 16px;border-radius:999px;
+}
+.logo{display:flex;flex:none;align-items:center;color:var(--azul);text-decoration:none;border-radius:10px}
+.logo svg{display:block;height:28px;width:auto}
+.barra .logo{margin-right:16px}
+.elo{padding:10px 13px;border-radius:999px;font:500 14.5px/1 var(--f-texto);text-decoration:none;white-space:nowrap;transition:background .2s}
+.elo:hover{background:rgba(255,255,255,.62)}
+.elo:focus-visible{border-radius:999px}
+.barra .botao{height:40px;padding:0 18px;font-size:14.5px;margin-left:8px}
+
+/* ---------- topo ---------- */
+.hero{padding:clamp(118px,14vw,164px) 0 clamp(40px,6vw,72px)}
+.hero-grade{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+.sobre{font:500 11.5px/1.4 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin-bottom:22px}
+h1{font:300 clamp(2.3rem,6vw,4.85rem)/1.03 var(--f-display);letter-spacing:-.035em;text-wrap:balance}
+h1 em{font-style:normal;font-weight:500;color:var(--azul)}
+.lead{margin-top:26px;max-width:33em;font-size:clamp(1.06rem,1.5vw,1.25rem);line-height:1.5;color:var(--sobre-agua)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-icone{width:clamp(150px,21vw,250px);perspective:900px}
+.icone{
+  display:block;width:100%;height:auto;overflow:visible;
+  transform:rotateX(var(--ix,0deg)) rotateY(var(--iy,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  filter:drop-shadow(0 26px 30px rgba(11,70,200,.34)) drop-shadow(0 5px 9px rgba(7,26,61,.2));
+}
+.icone .glifo{transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 6px rgba(5,40,130,.4))}
+
+/* ---------- seletor de serviços ---------- */
+.dial{
+  margin-top:clamp(40px,6vw,68px);padding:8px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1.5px 0 #fff,0 0 0 .5px rgba(7,26,61,.1),0 14px 34px -16px rgba(7,40,110,.3);
+}
+.dial-trilho{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:66px}
+.dial-trilho::before,.dial-trilho::after{ /* régua de sintonia */
+  content:"";position:absolute;left:34px;right:34px;height:6px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(7,26,61,.3) 0 1px,transparent 1px 11px);
+}
+.dial-trilho::before{top:0}
+.dial-trilho::after{bottom:0}
+.estacao{
+  appearance:none;border:0;background:none;margin:0;padding:0 4px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:999px;cursor:pointer;color:var(--tinta);
+}
+.estacao .num{font:500 10px/1 var(--f-util);letter-spacing:.08em;opacity:.6}
+.estacao .nome{font:500 clamp(.88rem,1.25vw,1.02rem)/1 var(--f-texto);transition:color .2s}
+.estacao[aria-pressed="true"] .nome{color:var(--azul);font-weight:600}
+.estacao[aria-pressed="true"] .num{opacity:1;color:var(--azul)}
+.estacao:focus-visible{border-radius:999px}
+.lente{
+  --veu:rgba(255,255,255,.24);--veu2:rgba(255,255,255,.06);
+  position:absolute;left:0;top:0;width:calc(100% / 7);height:100%;border-radius:999px;pointer-events:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:transform .6s cubic-bezier(.3,1.35,.5,1);will-change:transform;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1.5px 0 rgba(255,255,255,.5),inset 0 0 16px rgba(255,255,255,.4),
+    inset 0 -10px 16px -12px rgba(11,70,190,.28),0 0 0 .5px rgba(7,26,61,.16),0 8px 20px -8px rgba(7,40,110,.4);
+}
+.legenda{margin-top:22px;min-height:3.1em;max-width:40em;font-size:clamp(1.02rem,1.4vw,1.16rem);line-height:1.5;color:var(--sobre-agua);padding-inline:6px}
+.legenda strong{font:500 1em/1 var(--f-display);letter-spacing:-.02em;color:var(--tinta);margin-right:.5em}
+
+/* ---------- seções ---------- */
+.secao{padding:clamp(36px,6vw,84px) 0}
+.cabeca{display:grid;gap:12px;margin-bottom:clamp(22px,3vw,34px)}
+h2{font:300 clamp(1.75rem,3.6vw,2.9rem)/1.08 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
+.apoio{font-size:1.08rem;color:var(--sobre-agua);max-width:38em}
+
+/* ---------- portfólio: grade de quadrados, no jeito de uma tela inicial ---------- */
+.grade-topo{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:clamp(26px,3.6vw,44px)}
+.filtros{--fosco:10px;--veu:rgba(255,255,255,.52);--veu2:rgba(255,255,255,.3);display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:25px}
+.filtro{
+  appearance:none;border:0;margin:0;cursor:pointer;height:38px;padding:0 15px;border-radius:999px;background:transparent;
+  display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--f-texto);color:var(--tinta);transition:background .2s,color .2s;
+}
+.filtro span{font:500 10px/1 var(--f-util);opacity:.65}
+.filtro:hover{background:rgba(255,255,255,.7)}
+.filtro[aria-pressed="true"]{background:var(--azul);color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 14px -6px rgba(11,87,240,.7)}
+.filtro:focus-visible{border-radius:999px}
+.conta{
+  display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;
+  font:500 10.5px/1 var(--f-display);color:#fff;background:var(--azul);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 0 0 2px rgba(255,255,255,.9);
+}
+.conta.v{background:var(--tinta)}
+.conta + .conta{margin-left:-7px}
+.grade{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2.3vw,30px);align-items:start}
+.app{ /* um quadrado: retrato do projeto recortado no mesmo squircle da marca, com o nome embaixo */
+  appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;width:100%;min-width:0;
+  position:relative;z-index:var(--z,1);display:grid;gap:11px;justify-items:center;align-content:start;text-align:center;
+  transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s,1));transform-origin:50% 42%;
+  transition:transform .4s cubic-bezier(.3,1.35,.45,1);-webkit-tap-highlight-color:transparent;
+}
+.grade.viva .app{transition:none} /* com a lente ligada quem anima é o script, quadro a quadro */
+.grade:not(.viva) .app:hover,.app:focus-visible{--s:1.1;--z:5}
+.app-icone{
+  position:relative;display:block;width:100%;aspect-ratio:1;transition:transform .18s ease-out;
+  filter:drop-shadow(0 12px 14px rgba(7,40,110,.3)) drop-shadow(0 2px 3px rgba(7,26,61,.22));
+}
+.app:active .app-icone{transform:scale(.95)}
+.app-icone img{display:block;width:100%;height:100%;object-fit:cover;clip-path:url(#recorte-sq);background:#DCE7F7}
+.app-icone svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.app-nome{font:500 .92rem/1.22 var(--f-texto);text-wrap:balance;transition:color .2s}
+.app-tipo{margin-top:-6px;font:500 9.5px/1 var(--f-util);letter-spacing:.07em;text-transform:uppercase;color:var(--sobre-agua)}
+.app:hover .app-nome{color:var(--azul)}
+.app:focus-visible{outline:none}
+.app:focus-visible .app-icone{outline:2.5px solid var(--azul);outline-offset:5px;border-radius:27%}
+.app-novo .app-icone{filter:none}
+
+/* ---------- ficha do projeto: abre por cima, sem sair da página ---------- */
+.ficha{
+  border:0;background:none;color:inherit;margin:auto;padding:14px;width:min(1010px,100%);max-width:none;max-height:100%;
+  overflow:auto;scrollbar-width:none;
+}
+.ficha::-webkit-scrollbar{display:none}
+.ficha::backdrop{background:rgba(7,26,61,.32);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);animation:nevoa-entra .35s ease both}
+.ficha.saindo::backdrop{animation:nevoa-sai .3s ease both}
+@keyframes nevoa-entra{from{opacity:0}}
+@keyframes nevoa-sai{to{opacity:0}}
+.ficha-cartao{
+  --fosco:24px;--veu:rgba(255,255,255,.88);--veu2:rgba(255,255,255,.76);
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,38px);align-items:center;
+  border-radius:38px;padding:clamp(12px,1.8vw,20px);
+}
+.ficha-tela{border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#DCE7F7;box-shadow:0 0 0 1px rgba(7,26,61,.12),0 18px 34px -18px rgba(7,40,110,.55)}
+.ficha-tela img{display:block;width:100%;height:100%;object-fit:cover}
+.ficha-texto{display:grid;gap:12px;align-content:center;min-width:0;padding:34px clamp(6px,1.2vw,16px) 10px 0}
+.ficha-tipo{font:500 11px/1 var(--f-util);letter-spacing:.08em;text-transform:uppercase;color:var(--azul)}
+.ficha h3{font:400 clamp(1.35rem,2.5vw,1.95rem)/1.1 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
+.ficha-oque{color:var(--nevoa);line-height:1.5}
+.ficha-quem{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--nevoa)}
+.ficha-contas{display:flex;flex:none}
+.ficha-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:10px}
+.ficha-link{height:50px;padding:0 22px;font-size:15px;max-width:100%}
+.ficha-link span:first-child{overflow:hidden;text-overflow:ellipsis}
+.ficha-nota,.ficha-restrito{flex-basis:100%;font:500 10px/1.5 var(--f-util);letter-spacing:.05em;text-transform:uppercase;color:var(--nevoa)}
+.ficha-restrito{order:-1;color:var(--tinta)}
+.ficha-passos{display:flex;gap:8px;margin-left:auto}
+.ficha-fechar,.ficha-passo{
+  appearance:none;border:0;cursor:pointer;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--tinta);
+  background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 1.5px 0 #fff,0 2px 8px rgba(7,26,61,.16);transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s;
+}
+.ficha-fechar:hover,.ficha-passo:hover{transform:scale(1.08);background:#fff}
+.ficha-fechar:focus-visible,.ficha-passo:focus-visible{border-radius:50%}
+.ficha-fechar{position:absolute;top:14px;right:14px;z-index:2}
+
+/* ---------- quem faz ---------- */
+.socios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.socio{--fosco:16px;--veu:rgba(255,255,255,.6);--veu2:rgba(255,255,255,.42);border-radius:32px;padding:clamp(22px,3vw,34px);display:grid;gap:8px;align-content:start}
+.socio .conta{width:54px;height:54px;font-size:19px;margin-bottom:12px}
+.socio h3{font:400 1.45rem/1.15 var(--f-display);letter-spacing:-.025em}
+.papel{font:500 11px/1.5 var(--f-util);letter-spacing:.06em;text-transform:uppercase;color:var(--azul)}
+.socio .bio{color:var(--nevoa);margin-top:6px;max-width:32em}
+
+/* ---------- contato ---------- */
+.chamada{--fosco:22px;--veu:rgba(30,110,255,.92);--veu2:rgba(9,70,215,.95);border-radius:40px;padding:clamp(28px,5.5vw,68px);color:#fff;display:grid;gap:18px}
+.chamada h2{max-width:13em}
+.chamada .apoio{color:rgba(255,255,255,.9)}
+.pendente{justify-self:start;margin-top:12px;padding:14px 22px;border-radius:999px;border:1.5px dashed rgba(255,255,255,.75);font:500 11.5px/1.4 var(--f-util);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- rodapé ---------- */
+.rodape{padding:20px 0 56px}
+.rodape-grade{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border-top:1px solid rgba(7,26,61,.16);padding-top:26px}
+.rodape .logo svg{height:30px}
+.rodape p{font:400 11px/1.7 var(--f-util);color:var(--sobre-agua)}
+
+/* ---------- telas menores ---------- */
+@media (max-width:1100px){
+  .grade{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .barra .elo{display:none}
+  .barra{padding-left:14px;gap:10px}
+  .barra .logo{margin-right:auto}
+  .logo svg{height:24px}
+  .hero-grade{grid-template-columns:minmax(0,1fr)}
+  .hero-icone{order:-1;width:104px}
+  .dial{border-radius:34px}
+  .dial-trilho{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;grid-auto-rows:56px}
+  .dial-trilho::before,.dial-trilho::after{display:none}
+  .estacao:last-of-type{grid-column:1 / -1}
+  .lente{width:50%;height:56px}
+  .ficha-cartao{grid-template-columns:minmax(0,1fr);gap:8px;border-radius:30px}
+  .ficha-tela{border-radius:20px}
+  .ficha-texto{padding:10px 8px 10px}
+  .chamada{border-radius:30px}
+  .botao{height:50px;padding:0 22px}
+}
+@media (max-width:640px){
+  .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+  .app{gap:8px}
+  .app-nome{font-size:.8rem}
+  .app-tipo{font-size:8.5px;margin-top:-4px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="mar" aria-hidden="true"></canvas>
+<svg id="oficina" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="f-sq" d="M100 50C100 54.76 99.99 61.14 99.98 64.28C99.97 67.42 99.95 67.53 99.92 68.84C99.9 70.15 99.87 71.15 99.83 72.14C99.79 73.14 99.75 73.99 99.69 74.82C99.64 75.65 99.59 76.39 99.52 77.11C99.46 77.82 99.39 78.48 99.31 79.12C99.23 79.75 99.15 80.35 99.06 80.92C98.97 81.49 98.87 82.03 98.77 82.55C98.67 83.07 98.56 83.57 98.44 84.05C98.32 84.53 98.2 84.99 98.07 85.43C97.94 85.87 97.8 86.29 97.66 86.71C97.51 87.12 97.36 87.51 97.2 87.89C97.05 88.28 96.88 88.64 96.71 89C96.53 89.36 96.35 89.7 96.17 90.03C95.98 90.36 95.78 90.69 95.58 91C95.37 91.31 95.16 91.61 94.94 91.9C94.72 92.19 94.5 92.47 94.26 92.74C94.03 93.01 93.78 93.27 93.53 93.53C93.27 93.78 93.01 94.03 92.74 94.26C92.47 94.5 92.19 94.72 91.9 94.94C91.61 95.16 91.31 95.37 91 95.58C90.69 95.78 90.36 95.98 90.03 96.17C89.7 96.35 89.36 96.53 89 96.71C88.64 96.88 88.28 97.05 87.89 97.2C87.51 97.36 87.12 97.51 86.71 97.66C86.29 97.8 85.87 97.94 85.43 98.07C84.99 98.2 84.53 98.32 84.05 98.44C83.57 98.56 83.07 98.67 82.55 98.77C82.03 98.87 81.49 98.97 80.92 99.06C80.35 99.15 79.75 99.23 79.12 99.31C78.48 99.39 77.82 99.46 77.11 99.52C76.39 99.59 75.65 99.64 74.82 99.69C73.99 99.75 73.14 99.79 72.14 99.83C71.15 99.87 70.15 99.9 68.84 99.92C67.53 99.95 67.42 99.97 64.28 99.98C61.14 99.99 54.76 100 50 100C45.24 100 38.86 99.99 35.72 99.98C32.58 99.97 32.47 99.95 31.16 99.92C29.85 99.9 28.85 99.87 27.86 99.83C26.86 99.79 26.01 99.75 25.18 99.69C24.35 99.64 23.61 99.59 22.89 99.52C22.18 99.46 21.52 99.39 20.88 99.31C20.25 99.23 19.65 99.15 19.08 99.06C18.51 98.97 17.97 98.87 17.45 98.77C16.93 98.67 16.43 98.56 15.95 98.44C15.47 98.32 15.01 98.2 14.57 98.07C14.13 97.94 13.71 97.8 13.29 97.66C12.88 97.51 12.49 97.36 12.11 97.2C11.72 97.05 11.36 96.88 11 96.71C10.64 96.53 10.3 96.35 9.97 96.17C9.64 95.98 9.31 95.78 9 95.58C8.69 95.37 8.39 95.16 8.1 94.94C7.81 94.72 7.53 94.5 7.26 94.26C6.99 94.03 6.73 93.78 6.47 93.53C6.22 93.27 5.97 93.01 5.74 92.74C5.5 92.47 5.28 92.19 5.06 91.9C4.84 91.61 4.63 91.31 4.42 91C4.22 90.69 4.02 90.36 3.83 90.03C3.65 89.7 3.47 89.36 3.29 89C3.12 88.64 2.95 88.28 2.8 87.89C2.64 87.51 2.49 87.12 2.34 86.71C2.2 86.29 2.06 85.87 1.93 85.43C1.8 84.99 1.68 84.53 1.56 84.05C1.44 83.57 1.33 83.07 1.23 82.55C1.13 82.03 1.03 81.49 0.94 80.92C0.85 80.35 0.77 79.75 0.69 79.12C0.61 78.48 0.54 77.82 0.48 77.11C0.41 76.39 0.36 75.65 0.31 74.82C0.25 73.99 0.21 73.14 0.17 72.14C0.13 71.15 0.1 70.15 0.08 68.84C0.05 67.53 0.03 67.42 0.02 64.28C0.01 61.14 0 54.76 0 50C0 45.24 0.01 38.86 0.02 35.72C0.03 32.58 0.05 32.47 0.08 31.16C0.1 29.85 0.13 28.85 0.17 27.86C0.21 26.86 0.25 26.01 0.31 25.18C0.36 24.35 0.41 23.61 0.48 22.89C0.54 22.18 0.61 21.52 0.69 20.88C0.77 20.25 0.85 19.65 0.94 19.08C1.03 18.51 1.13 17.97 1.23 17.45C1.33 16.93 1.44 16.43 1.56 15.95C1.68 15.47 1.8 15.01 1.93 14.57C2.06 14.13 2.2 13.71 2.34 13.29C2.49 12.88 2.64 12.49 2.8 12.11C2.95 11.72 3.12 11.36 3.29 11C3.47 10.64 3.65 10.3 3.83 9.97C4.02 9.64 4.22 9.31 4.42 9C4.63 8.69 4.84 8.39 5.06 8.1C5.28 7.81 5.5 7.53 5.74 7.26C5.97 6.99 6.22 6.73 6.47 6.47C6.73 6.22 6.99 5.97 7.26 5.74C7.53 5.5 7.81 5.28 8.1 5.06C8.39 4.84 8.69 4.63 9 4.42C9.31 4.22 9.64 4.02 9.97 3.83C10.3 3.65 10.64 3.47 11 3.29C11.36 3.12 11.72 2.95 12.11 2.8C12.49 2.64 12.88 2.49 13.29 2.34C13.71 2.2 14.13 2.06 14.57 1.93C15.01 1.8 15.47 1.68 15.95 1.56C16.43 1.44 16.93 1.33 17.45 1.23C17.97 1.13 18.51 1.03 19.08 0.94C19.65 0.85 20.25 0.77 20.88 0.69C21.52 0.61 22.18 0.54 22.89 0.48C23.61 0.41 24.35 0.36 25.18 0.31C26.01 0.25 26.86 0.21 27.86 0.17C28.85 0.13 29.85 0.1 31.16 0.08C32.47 0.05 32.58 0.03 35.72 0.02C38.86 0.01 45.24 0 50 0C54.76 0 61.14 0.01 64.28 0.02C67.42 0.03 67.53 0.05 68.84 0.08C70.15 0.1 71.15 0.13 72.14 0.17C73.14 0.21 73.99 0.25 74.82 0.31C75.65 0.36 76.39 0.41 77.11 0.48C77.82 0.54 78.48 0.61 79.12 0.69C79.75 0.77 80.35 0.85 80.92 0.94C81.49 1.03 82.03 1.13 82.55 1.23C83.07 1.33 83.57 1.44 84.05 1.56C84.53 1.68 84.99 1.8 85.43 1.93C85.87 2.06 86.29 2.2 86.71 2.34C87.12 2.49 87.51 2.64 87.89 2.8C88.28 2.95 88.64 3.12 89 3.29C89.36 3.47 89.7 3.65 90.03 3.83C90.36 4.02 90.69 4.22 91 4.42C91.31 4.63 91.61 4.84 91.9 5.06C92.19 5.28 92.47 5.5 92.74 5.74C93.01 5.97 93.27 6.22 93.53 6.47C93.78 6.73 94.03 6.99 94.26 7.26C94.5 7.53 94.72 7.81 94.94 8.1C95.16 8.39 95.37 8.69 95.58 9C95.78 9.31 95.98 9.64 96.17 9.97C96.35 10.3 96.53 10.64 96.71 11C96.88 11.36 97.05 11.72 97.2 12.11C97.36 12.49 97.51 12.88 97.66 13.29C97.8 13.71 97.94 14.13 98.07 14.57C98.2 15.01 98.32 15.47 98.44 15.95C98.56 16.43 98.67 16.93 98.77 17.45C98.87 17.97 98.97 18.51 99.06 19.08C99.15 19.65 99.23 20.25 99.31 20.88C99.39 21.52 99.46 22.18 99.52 22.89C99.59 23.61 99.64 24.35 99.69 25.18C99.75 26.01 99.79 26.86 99.83 27.86C99.87 28.85 99.9 29.85 99.92 31.16C99.95 32.47 99.97 32.58 99.98 35.72C99.99 38.86 100 45.24 100 50Z"/>
+    <path id="f-onda" d="M24 31C28.68 31 32.32 69 37 69C41.68 69 45.32 31 50 31C54.68 31 58.32 69 63 69C67.68 69 71.32 31 76 31"/>
+    <clipPath id="recorte-sq" clipPathUnits="objectBoundingBox"><use href="#f-sq" transform="scale(.01)"/></clipPath>
+    <linearGradient id="gr-aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".28" stop-color="#fff" stop-opacity=".25"/><stop offset=".68" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <g id="g-aro">
+      <use href="#f-sq" fill="none" stroke="#071A3D" stroke-opacity=".18" stroke-width=".7"/>
+      <use href="#f-sq" fill="none" stroke="url(#gr-aro)" stroke-width="1.3" transform="translate(.75 .75) scale(.985)"/>
+    </g>
+    <g id="g-logo">
+      <use href="#f-sq" fill="currentColor"/>
+      <use href="#f-onda" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+      <g transform="translate(128 25) scale(0.66667)" fill="currentColor"><path d="M79 0L97.4 55.6L113.1 0L135 0L112.2 75L85.5 75L68 23.5L50.5 75L23.9 75L1 0L23 0L38.7 55.7L57.1 0L79 0M166.1 30L208.1 30L208.1 45L166.1 45L163.9 58.2L211.4 58.2L211.4 75L141.7 75L147.4 37.5L141.7 0L210.9 0L210.9 16.8L163.9 16.8L166.1 30M286.5 35.5L286.5 35.5Q289.1 36.1 291.3 37L291.3 37Q296.9 39.5 299.7 43.85Q302.5 48.2 302.5 53.9L302.5 53.9Q302.5 60 299.7 64.75Q296.9 69.5 291.35 72.25Q285.8 75 277.5 75L277.5 75L222.1 75L227.9 36.5L222.1 0L275.5 0Q285.9 0 291.7 4.85Q297.5 9.7 297.5 18.3L297.5 18.3Q297.5 23 295.3 27.3Q293.1 31.6 288.3 34.5L288.3 34.5Q287.4 35.1 286.5 35.5M246.6 43.6L244.1 60.5L271.9 60.5Q276.4 60.5 278.9 58.3Q281.4 56.1 281.4 52.2Q281.4 48.3 278.7 45.95Q276 43.6 270.7 43.6L270.7 43.6L246.6 43.6M246.6 29.4L267.9 29.4Q271.5 29.4 273.95 27.25Q276.4 25.1 276.4 21.4L276.4 21.4Q276.4 18.4 274.3 16.45Q272.2 14.5 268.3 14.5L268.3 14.5L244.2 14.5L246.6 29.4"/><path d="M320.8 0L352.9 0Q365.4 0 374.9 4.7Q384.4 9.4 389.7 17.85Q395 26.3 395 37.5L395 37.5Q395 48.6 389.7 57.05Q384.4 65.5 374.9 70.25Q365.4 75 352.9 75L352.9 75L320.8 75L320.8 0M330.2 8.2L330.2 66.7L353.3 66.7Q362.9 66.7 370.1 63Q377.3 59.3 381.35 52.7Q385.4 46.1 385.4 37.5L385.4 37.5Q385.4 28.7 381.35 22.15Q377.3 15.6 370.1 11.9Q362.9 8.2 353.3 8.2L353.3 8.2L330.2 8.2M409.9 75L409.9 0L419.3 0L419.3 75L409.9 75M438.4 0L498 0L498 8.3L447.8 8.3L447.8 33.9L496.5 33.9L496.5 42.2L447.8 42.2L447.8 75L438.4 75L438.4 0M520.2 0L520.2 43.5Q520.2 50.9 523.25 56.35Q526.3 61.8 532 64.8Q537.7 67.8 545.4 67.8L545.4 67.8Q553.2 67.8 558.8 64.8Q564.4 61.8 567.5 56.35Q570.6 50.9 570.6 43.5L570.6 43.5L570.6 0L580 0L580 43.7Q580 53.4 575.6 60.75Q571.2 68.1 563.45 72.2Q555.7 76.3 545.4 76.3L545.4 76.3Q535.1 76.3 527.3 72.2Q519.5 68.1 515.15 60.75Q510.8 53.4 510.8 43.7L510.8 43.7L510.8 0L520.2 0M593.1 50.7L593.1 50.7L602.6 50.7Q603.3 56 606.8 60Q610.3 64 616.05 66.15Q621.8 68.3 629.3 68.3L629.3 68.3Q640.6 68.3 647.25 64.45Q653.9 60.6 653.9 54L653.9 54Q653.9 48.9 649.75 46.2Q645.6 43.5 635.3 42.3L635.3 42.3L620.8 40.5Q607.1 38.9 601.1 33.95Q595.1 29 595.1 20.6L595.1 20.6Q595.1 13.9 599.1 8.95Q603.1 4 610.35 1.35Q617.6 -1.3 627.3 -1.3L627.3 -1.3Q637 -1.3 644.55 1.65Q652.1 4.6 656.55 9.85Q661 15.1 661.4 22.2L661.4 22.2L651.9 22.2Q651.3 17.4 648.1 13.95Q644.9 10.5 639.55 8.55Q634.2 6.6 627.1 6.6L627.1 6.6Q616.8 6.6 610.65 10.25Q604.5 13.9 604.5 20.4L604.5 20.4Q604.5 25.4 608.55 28.05Q612.6 30.7 622.3 31.9L622.3 31.9L636.5 33.8Q646.4 35 652.25 37.3Q658.1 39.6 660.7 43.45Q663.3 47.3 663.3 53.2L663.3 53.2Q663.3 60.3 659.05 65.5Q654.8 70.7 647.1 73.5Q639.4 76.3 629.2 76.3L629.2 76.3Q618.9 76.3 610.9 73.05Q602.9 69.8 598.2 64.05Q593.5 58.3 593.1 50.7M715.6 76.3L715.6 76.3Q703.1 76.3 693.55 71.4Q684 66.5 678.7 57.75Q673.4 49 673.4 37.5L673.4 37.5Q673.4 25.9 678.7 17.2Q684 8.5 693.55 3.6Q703.1 -1.3 715.6 -1.3L715.6 -1.3Q728.1 -1.3 737.6 3.6Q747.1 8.5 752.4 17.2Q757.7 25.9 757.7 37.5L757.7 37.5Q757.7 49 752.4 57.75Q747.1 66.5 737.6 71.4Q728.1 76.3 715.6 76.3M715.6 67.8L715.6 67.8Q725.5 67.8 732.8 64.05Q740.1 60.3 744.1 53.5Q748.1 46.7 748.1 37.5L748.1 37.5Q748.1 28.2 744.1 21.4Q740.1 14.6 732.8 10.9Q725.5 7.2 715.6 7.2L715.6 7.2Q705.7 7.2 698.4 10.9Q691.1 14.6 687.05 21.4Q683 28.2 683 37.5L683 37.5Q683 46.7 687.05 53.5Q691.1 60.3 698.4 64.05Q705.7 67.8 715.6 67.8M798.9 43.5L782 43.5L782 75L772.6 75L772.6 0L811.6 0Q819.2 0 824.9 2.75Q830.6 5.5 833.85 10.4Q837.1 15.3 837.1 21.8L837.1 21.8Q837.1 28.2 833.85 33.1Q830.6 38 824.9 40.75Q819.2 43.5 811.6 43.5L811.6 43.5L810.5 43.5L838.6 75L826.9 75L798.9 43.5M782 8.2L782 35.4L811.3 35.4Q818.7 35.4 823.15 31.7Q827.6 28 827.6 21.8L827.6 21.8Q827.6 15.5 823.15 11.85Q818.7 8.2 811.3 8.2L811.3 8.2L782 8.2M881.3 0L892.4 0L929.3 75L919.1 75L910.1 56.4L863.6 56.4L854.6 75L844.4 75L881.3 0M867.5 48.4L906.2 48.4L886.9 8.4L867.5 48.4"/></g>
+    </g>
+  </defs>
+</svg>
+
+<header class="barra vidro" data-lg="barra">
+  <a class="logo" href="#topo" aria-label="Webdifusora, voltar ao topo"><svg viewBox="0 0 747.53 100" aria-hidden="true"><use href="#g-logo"/></svg></a>
+  <a class="elo" href="#servicos">Serviços</a>
+  <a class="elo" href="#portfolio">Portfólio</a>
+  <a class="elo" href="#socios">Quem faz</a>
+  <a class="botao vidro azul" href="#contato">Contato</a>
+</header>
+
+<main>
+  <section class="hero" id="topo">
+    <div class="miolo">
+      <div class="hero-grade">
+        <div>
+          <p class="sobre">Felipe Spencer + Victor Spencer</p>
+          <h1>Colocamos projetos <em>no ar.</em></h1>
+          <p class="lead">A Webdifusora faz sites, aplicativos para celular, sistemas e softwares. E também blogs, vlogs e fotologs.</p>
+          <div class="acoes">
+            <a class="botao vidro azul" data-lg="botao" href="#portfolio">Ver portfólio</a>
+            <a class="botao vidro" data-lg="botao" href="#contato">Falar com a gente</a>
+          </div>
+        </div>
+        <div class="hero-icone">
+          <svg class="icone" viewBox="0 0 200 200" role="img" aria-label="Símbolo da Webdifusora, uma onda em forma de W sobre fundo azul">
+            <defs>
+              <linearGradient id="ic-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BA8FF"/><stop offset=".5" stop-color="#0B57F0"/><stop offset="1" stop-color="#083BB0"/></linearGradient>
+              <radialGradient id="ic-luz" cx="28%" cy="6%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="ic-aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+              <linearGradient id="ic-glifo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D6E7FF"/></linearGradient>
+              <clipPath id="ic-recorte"><use href="#f-sq" transform="scale(2)"/></clipPath>
+            </defs>
+            <g clip-path="url(#ic-recorte)">
+              <rect width="200" height="200" fill="url(#ic-base)"/>
+              <rect width="200" height="200" fill="url(#ic-luz)"/>
+              <ellipse cx="100" cy="-34" rx="170" ry="112" fill="#fff" opacity=".1"/>
+            </g>
+            <g class="glifo"><use href="#f-onda" transform="scale(2)" fill="none" stroke="url(#ic-glifo)" stroke-width="10.5" stroke-linecap="round"/></g>
+            <use href="#f-sq" transform="translate(1.25 1.25) scale(1.9875)" fill="none" stroke="url(#ic-aro)" stroke-width="1.3"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="dial" id="servicos">
+        <div class="dial-trilho" role="group" aria-label="Serviços da Webdifusora">
+          <button class="estacao" type="button" aria-pressed="true" data-nome="Sites" data-texto="Institucionais, de projeto, de campanha e páginas únicas. Do desenho à publicação no domínio."><span class="num">01</span><span class="nome">Sites</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Aplicativos" data-texto="Apps para celular, do Android instalado ao web app que abre direto do navegador."><span class="num">02</span><span class="nome">Aplicativos</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Sistemas" data-texto="Painéis, áreas com login e ferramentas internas ligadas aos dados de quem usa."><span class="num">03</span><span class="nome">Sistemas</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Softwares" data-texto="Programas sob medida que rodam no navegador, do editor 3D ao mapeamento de vídeo."><span class="num">04</span><span class="nome">Softwares</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Blogs" data-texto="Texto publicado em endereço próprio, com a identidade do projeto."><span class="num">05</span><span class="nome">Blogs</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Vlogs" data-texto="Vídeo em série, organizado em página e arquivo próprios."><span class="num">06</span><span class="nome">Vlogs</span></button>
+          <button class="estacao" type="button" aria-pressed="false" data-nome="Fotologs" data-texto="Diário de fotos em ordem cronológica, como a web fazia nos anos 2000."><span class="num">07</span><span class="nome">Fotologs</span></button>
+          <span class="lente vidro" data-lg="lente" aria-hidden="true"></span>
+        </div>
+      </div>
+      <p class="legenda" id="legenda"><strong>Sites.</strong>Institucionais, de projeto, de campanha e páginas únicas. Do desenho à publicação no domínio.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="portfolio">
+    <div class="miolo">
+      <header class="cabeca">
+        <h2>Portfólio</h2>
+        <p class="apoio">Onze projetos no ar. Clique num quadrado para abrir o descritivo e o link.</p>
+      </header>
+      <div class="grade-topo">
+        <div class="filtros vidro" data-lg="botao" role="group" aria-label="Filtrar projetos por tipo">
+          <button class="filtro" type="button" aria-pressed="true" data-tipo="todos">Todos <span>11</span></button>
+          <button class="filtro" type="button" aria-pressed="false" data-tipo="site">Sites <span>05</span></button>
+          <button class="filtro" type="button" aria-pressed="false" data-tipo="aplicativo">Aplicativos <span>03</span></button>
+          <button class="filtro" type="button" aria-pressed="false" data-tipo="sistema">Sistemas <span>02</span></button>
+          <button class="filtro" type="button" aria-pressed="false" data-tipo="jogo">Jogos <span>01</span></button>
+        </div>
+      </div>
+      <div class="grade" id="grade">
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="aplicativo" data-tipo-nome="Aplicativo" data-nome="Projecionista" data-oque="Mapeamento de vídeo direto no navegador. Camadas de texto, imagem, vídeo e câmera, com malha para ajustar a projeção em qualquer superfície." data-quem="f" data-tela="img/telas/projecionista.jpg" data-url="https://projecionista.vercel.app" data-dominio="projecionista.vercel.app">
+          <span class="app-icone"><img src="img/thumbs/projecionista.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Projecionista</span>
+          <span class="app-tipo">Aplicativo</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="aplicativo" data-tipo-nome="Aplicativo" data-nome="Oleiro" data-oque="Editor de jarros para impressão 3D. Você desenha a silhueta, vê o modelo em 3D e exporta o arquivo pronto para imprimir." data-quem="f" data-tela="img/telas/oleiro.jpg" data-url="https://oleiro.app" data-dominio="oleiro.app">
+          <span class="app-icone"><img src="img/thumbs/oleiro.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Oleiro</span>
+          <span class="app-tipo">Aplicativo</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="site" data-tipo-nome="Site" data-nome="Rede Projetemos" data-oque="Site da Rede Nacional de Projecionistas Livres, com galeria de projeções, envio de artes e cadastro na rede." data-quem="fv" data-tela="img/telas/projetemos.jpg" data-url="https://www.projetemos.org" data-dominio="projetemos.org">
+          <span class="app-icone"><img src="img/thumbs/projetemos.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Projetemos</span>
+          <span class="app-tipo">Site</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="site" data-tipo-nome="Site" data-nome="Videodifusora" data-oque="Site do estúdio de projeção mapeada em grande escala, com navegação em 3D e galeria de projetos." data-quem="fv" data-tela="img/telas/videodifusora.jpg" data-url="https://videodifusora.com.br" data-dominio="videodifusora.com.br">
+          <span class="app-icone"><img src="img/thumbs/videodifusora.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Videodifusora</span>
+          <span class="app-tipo">Site</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="jogo" data-tipo-nome="Jogo" data-nome="Vovó, Sou Eu" data-oque="Jogo 8-bit sobre cuidado e cannabis medicinal. A avó esqueceu o nome do neto e o jogador cuida dela." data-quem="f" data-tela="img/telas/vovo-sou-eu.jpg" data-url="https://vovosoueu.app" data-dominio="vovosoueu.app">
+          <span class="app-icone"><img src="img/thumbs/vovo-sou-eu.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Vovó, Sou Eu</span>
+          <span class="app-tipo">Jogo</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="site" data-tipo-nome="Site" data-nome="Furmiga Dub &amp; Seu Bando" data-oque="Site do grupo de João Pessoa, com vídeos ao vivo, lançamentos, agenda de shows e podcast." data-quem="f" data-tela="img/telas/furmiga-dub.jpg" data-url="https://furmigadub.com" data-dominio="furmigadub.com">
+          <span class="app-icone"><img src="img/thumbs/furmiga-dub.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Furmiga Dub</span>
+          <span class="app-tipo">Site</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="site" data-tipo-nome="Site" data-nome="Amigos Ubuntu" data-oque="Site da associação que atua há 23 anos no Parque Guarani, na Zona Leste de São Paulo." data-quem="f" data-tela="img/telas/amigos-ubuntu.jpg" data-url="https://amigos-ubuntu.vercel.app" data-dominio="amigos-ubuntu.vercel.app">
+          <span class="app-icone"><img src="img/thumbs/amigos-ubuntu.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Amigos Ubuntu</span>
+          <span class="app-tipo">Site</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="sistema" data-tipo-nome="Sistema" data-nome="Senado 2026" data-oque="Projeção do Senado depois de 2026, estado por estado, com a chance de cada nome e o desenho das 81 cadeiras." data-quem="f" data-tela="img/telas/senado-2026.jpg" data-url="https://senado-2026-two.vercel.app" data-dominio="senado-2026-two.vercel.app">
+          <span class="app-icone"><img src="img/thumbs/senado-2026.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Senado 2026</span>
+          <span class="app-tipo">Sistema</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="aplicativo" data-tipo-nome="Aplicativo" data-nome="ASCII Cam" data-oque="Filtro de câmera em tempo real que transforma a imagem em arte ASCII. Roda inteiro no aparelho, sem enviar nada." data-quem="f" data-tela="img/telas/ascii-cam.jpg" data-url="https://ascii-cam-tawny.vercel.app" data-dominio="ascii-cam-tawny.vercel.app">
+          <span class="app-icone"><img src="img/thumbs/ascii-cam.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">ASCII Cam</span>
+          <span class="app-tipo">Aplicativo</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="sistema" data-tipo-nome="Sistema" data-nome="Velocímetro Projetemos" data-oque="Painel interno que mede o arranque dos posts de Instagram com dados puxados ao vivo." data-quem="f" data-tela="img/telas/velocimetro.jpg">
+          <span class="app-icone"><img src="img/thumbs/velocimetro.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Velocímetro</span>
+          <span class="app-tipo">Sistema</span>
+        </button>
+        <button class="app" type="button" aria-haspopup="dialog" data-tipo="site" data-tipo-nome="Site" data-nome="Quantos Dias" data-oque="Contagem regressiva em tela cheia para o segundo turno de 2026." data-quem="f" data-tela="img/telas/quantos-dias.jpg" data-url="https://quantosdias.org" data-dominio="quantosdias.org">
+          <span class="app-icone"><img src="img/thumbs/quantos-dias.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-aro"/></svg></span>
+          <span class="app-nome">Quantos Dias</span>
+          <span class="app-tipo">Site</span>
+        </button>
+        <a class="app app-novo" href="#contato" data-tipo="sempre">
+          <span class="app-icone"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#f-sq" fill="#fff" fill-opacity=".5" stroke="#0B57F0" stroke-width="1.5" stroke-dasharray="3.5 4.5" stroke-linecap="round" transform="translate(1.5 1.5) scale(.97)"/><path d="M50 37v26M37 50h26" fill="none" stroke="#0B57F0" stroke-width="5" stroke-linecap="round"/></svg></span>
+          <span class="app-nome">Seu projeto</span>
+          <span class="app-tipo">Contato</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="socios">
+    <div class="miolo">
+      <header class="cabeca">
+        <h2>Quem faz</h2>
+        <p class="apoio">Felipe cuida do que aparece na tela. Victor, do que roda por trás.</p>
+      </header>
+      <div class="socios">
+        <article class="socio vidro" data-lg="cartao">
+          <b class="conta f" aria-hidden="true">F</b>
+          <h3>Felipe Spencer</h3>
+          <p class="papel">Direção de criação, design e front-end</p>
+          <p class="bio">Artista multimídia, publicitário e diretor de arte. Criou a Rede Projetemos e toca a Videodifusora desde 2016.</p>
+        </article>
+        <article class="socio vidro" data-lg="cartao">
+          <b class="conta v" aria-hidden="true">V</b>
+          <h3>Victor Spencer</h3>
+          <p class="papel">Desenvolvimento e back-end</p>
+          <p class="bio">Cuida da parte técnica dos projetos, como o back-end do site da Rede Projetemos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="contato">
+    <div class="miolo">
+      <div class="chamada vidro" data-lg="folha">
+        <h2>Tem um projeto para colocar no ar?</h2>
+        <p class="apoio">Escreva contando o que você precisa. Pode ser site, aplicativo, sistema ou outra coisa que ainda não tem nome.</p>
+        <p class="pendente">E-mail e WhatsApp entram aqui</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape-grade">
+    <a class="logo" href="#topo" aria-label="Webdifusora, voltar ao topo"><svg viewBox="0 0 747.53 100" aria-hidden="true"><use href="#g-logo"/></svg></a>
+    <p>Sites, aplicativos, sistemas, softwares, blogs, vlogs e fotologs.<br>© 2026 Webdifusora</p>
+  </div>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nome">
+  <div class="ficha-cartao vidro">
+    <button class="ficha-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="ficha-tela"><img id="ficha-img" alt="" width="1280" height="800"></div>
+    <div class="ficha-texto">
+      <p class="ficha-tipo" id="ficha-tipo"></p>
+      <h3 id="ficha-nome"></h3>
+      <p class="ficha-oque" id="ficha-oque"></p>
+      <p class="ficha-quem" id="ficha-quem"></p>
+      <div class="ficha-acoes">
+        <a class="botao vidro azul ficha-link" id="ficha-link" rel="noopener"><span id="ficha-dominio"></span><span aria-hidden="true">↗</span></a>
+        <span class="ficha-passos">
+          <button class="ficha-passo" type="button" data-passo="-1" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="ficha-passo" type="button" data-passo="1" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </span>
+        <span class="ficha-nota" id="ficha-nota">O link abre em outra aba. Você continua aqui.</span>
+        <span class="ficha-restrito" id="ficha-restrito" hidden>Acesso restrito, sem link público</span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ============ 1. papel de parede: faixas de água + linhas de onda ============ */
+  const cv = $('#mar');
+  const FAIXAS = [
+    { y0: .30, inc: -.30, amp: .05, freq: 1.2, fase: 2.2, esp: .10, vari: .03, cor: '#FFFFFF', a: .85 },
+    { y0: .62, inc: -.42, amp: .08, freq: .8,  fase: 5.0, esp: .17, vari: .06, cor: '#CDE8FF', a: .80 },
+    { y0: .80, inc: -.52, amp: .07, freq: .9,  fase: .4,  esp: .20, vari: .05, cor: '#8CCBFF', a: .58 },
+    { y0: .95, inc: -.60, amp: .06, freq: 1.1, fase: 1.9, esp: .13, vari: .04, cor: '#3D8BFF', a: .50 },
+    { y0: 1.05, inc: -.58, amp: .05, freq: 1.3, fase: 3.1, esp: .09, vari: .03, cor: '#0B57F0', a: .40 },
+    { y0: 1.18, inc: -.62, amp: .05, freq: 1.0, fase: .9,  esp: .12, vari: .03, cor: '#7DE0F2', a: .34 },
+  ];
+  const TAU = Math.PI * 2;
+  const curva = (f, x, W, H) => H * (f.y0 + f.inc * (x / W)) + H * f.amp * Math.sin(TAU * (x / W) * f.freq + f.fase);
+  function faixa(g, f, W, H) {
+    const N = 48, xs = [];
+    for (let i = 0; i <= N; i++) xs.push(-.12 * W + 1.24 * W * i / N);
+    const meia = (x) => H * (f.esp + f.vari * Math.sin(TAU * (x / W) * f.freq * 1.7 + f.fase * 2)) / 2;
+    g.beginPath();
+    xs.forEach((x, i) => { const y = curva(f, x, W, H) - meia(x); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    for (let i = N; i >= 0; i--) g.lineTo(xs[i], curva(f, xs[i], W, H) + meia(xs[i]));
+    g.closePath(); g.globalAlpha = f.a; g.fillStyle = f.cor; g.fill(); g.globalAlpha = 1;
+  }
+  let pintadoW = 0, pintadoH = 0;
+  function pintar() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    pintadoW = W; pintadoH = H;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const fundo = g.createLinearGradient(0, 0, W * .25, H);
+    fundo.addColorStop(0, '#F9FBFF'); fundo.addColorStop(.55, '#EEF4FD'); fundo.addColorStop(1, '#E1EBFB');
+    g.fillStyle = fundo; g.fillRect(0, 0, W, H);
+    // faixas desenhadas pequenas e ampliadas: sai borrado sem custar nada
+    const borraNativo = typeof g.filter === 'string';
+    const red = borraNativo ? 4 : 14;
+    const b = document.createElement('canvas'); b.width = Math.ceil(W / red); b.height = Math.ceil(H / red);
+    const q = b.getContext('2d'); q.scale(1 / red, 1 / red);
+    if (borraNativo) q.filter = `blur(${(Math.max(W, H) * .032 / red).toFixed(2)}px)`;
+    FAIXAS.forEach((f) => faixa(q, f, W, H));
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    if (borraNativo) g.drawImage(b, 0, 0, W, H);
+    else {
+      const m = document.createElement('canvas'); m.width = Math.ceil(W / 3); m.height = Math.ceil(H / 3);
+      const mq = m.getContext('2d'); mq.imageSmoothingQuality = 'high'; mq.drawImage(b, 0, 0, m.width, m.height);
+      g.drawImage(m, 0, 0, W, H);
+    }
+    // linhas finas: é nelas que a refração do vidro aparece
+    g.lineWidth = 1;
+    for (let i = 0; i < 18; i++) {
+      const f = { y0: .46 + i * .05, inc: -.34 - i * .02, amp: .055, freq: .85 + i * .035, fase: i * .42 };
+      g.beginPath();
+      for (let s = 0; s <= 72; s++) { const x = W * s / 72, y = curva(f, x, W, H); s ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.strokeStyle = i % 2 ? 'rgba(11,87,240,.16)' : 'rgba(255,255,255,.8)';
+      g.stroke();
+    }
+  }
+  pintar();
+  let tPintar;
+  addEventListener('resize', () => {
+    // no celular a barra do navegador muda a altura a toda hora: só repinta em mudança de verdade
+    if (innerWidth === pintadoW && Math.abs(innerHeight - pintadoH) < 140) return;
+    clearTimeout(tPintar); tPintar = setTimeout(pintar, 140);
+  });
+
+  /* ============ 2. vidro líquido: refração de verdade (Chrome e Edge) ============ */
+  const ua = navigator.userAgent;
+  const cromo = /(Chrome|Chromium)\/\d+/.test(ua) && !/Firefox|FxiOS/.test(ua) && window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
+  if (cromo) {
+    const defs = $('#oficina defs');
+    // fosco: desfoque do miolo · borda: largura do aro que entorta · dobra: quanto o aro puxa a imagem pra dentro
+    // (dobra até .5 só comprime; acima disso a beirada começa a espelhar, como em vidro grosso)
+    const TIPOS = {
+      barra:  { fosco: 10, borda: 14, dobra: .7,  zoom: 0,   cores: true,  sat: 1.5 },
+      lente:  { fosco: 0,  borda: 14, dobra: .75, zoom: .1,  cores: true,  sat: 1.2, limpo: true },
+      botao:  { fosco: 5,  borda: 12, dobra: .7,  zoom: 0,   cores: true,  sat: 1.5 },
+      cartao: { fosco: 14, borda: 20, dobra: .75, zoom: 0,   cores: false, sat: 1.5, grande: true },
+      folha:  { fosco: 20, borda: 24, dobra: .75, zoom: 0,   cores: false, sat: 1.5, grande: true },
+    };
+    function mapa(w, h, r, t, esc) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'), im = x.createImageData(w, h), d = im.data;
+      const hw = w / 2, hh = h / 2;
+      const borda = Math.min(t.borda * esc, Math.min(w, h) * .2), forca = borda * t.dobra; // aro nunca passa de 1/5 do lado menor
+      r = Math.min(r, hw, hh);
+      const sMax = Math.max(forca + Math.max(hw, hh) * t.zoom, 1);
+      for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+        const ux = px + .5 - hw, uy = py + .5 - hh;
+        const qx = Math.abs(ux) - (hw - r), qy = Math.abs(uy) - (hh - r);
+        let dist, nx = 0, ny = 0;
+        if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; dist = r - l; nx = -Math.sign(ux) * qx / l; ny = -Math.sign(uy) * qy / l; }
+        else if (qx > qy) { dist = r - qx; nx = -Math.sign(ux); }
+        else { dist = r - qy; ny = -Math.sign(uy); }
+        let m = 0, aro = 0;
+        if (dist < borda) {
+          const k = 1 - Math.max(dist, 0) / borda;      // 0 no fim do aro, 1 na beirada
+          m = k * k;
+          const s = Math.min(1, k / .8); aro = s * s * (3 - 2 * s);
+        }
+        const dx = nx * m * forca - ux * t.zoom, dy = ny * m * forca - uy * t.zoom;
+        const i = (py * w + px) * 4;
+        d[i] = Math.max(0, Math.min(255, Math.round(127.5 + 127.5 * dx / sMax)));
+        d[i + 1] = Math.max(0, Math.min(255, Math.round(127.5 + 127.5 * dy / sMax)));
+        d[i + 2] = t.limpo ? 255 : Math.round(aro * 255);
+        d[i + 3] = 255;
+      }
+      x.putImageData(im, 0, 0);
+      return { url: c.toDataURL('image/png'), sMax: sMax / esc };
+    }
+    function filtro(id, w, h, r, t) {
+      const esc = w * h > 420000 ? .5 : 1;
+      const { url, sMax } = mapa(Math.max(2, Math.round(w * esc)), Math.max(2, Math.round(h * esc)), r * esc, t, esc);
+      const S = +(2 * sMax).toFixed(2);
+      const desvio = (s, res) => `<feDisplacementMap in="SourceGraphic" in2="mapa" scale="${(S * s).toFixed(2)}" xChannelSelector="R" yChannelSelector="G" result="${res}"/>`;
+      let p = `<feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="mapa"/>`;
+      if (t.cores) {
+        p += desvio(1, 'd1') + `<feColorMatrix in="d1" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c1"/>`
+           + desvio(.96, 'd2') + `<feColorMatrix in="d2" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c2"/>`
+           + desvio(.92, 'd3') + `<feColorMatrix in="d3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c3"/>`
+           + `<feBlend in="c1" in2="c2" mode="screen" result="c12"/><feBlend in="c12" in2="c3" mode="screen" result="curvo"/>`;
+      } else p += desvio(1, 'curvo');
+      if (!t.limpo) {
+        // miolo fosco + beirada que entorta (a beirada leva um desfoque leve pra não virar texto fantasma)
+        p += `<feGaussianBlur in="SourceGraphic" stdDeviation="${t.fosco}" result="fosco"/>`
+           + `<feGaussianBlur in="curvo" stdDeviation="1" result="curvoM"/>`
+           + `<feColorMatrix in="mapa" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="aro"/>`
+           + `<feComposite in="curvoM" in2="aro" operator="in" result="beira"/>`
+           + `<feMerge><feMergeNode in="fosco"/><feMergeNode in="beira"/></feMerge>`;
+      }
+      return `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">${p}</filter>`;
+    }
+    const emUso = new Map(), feitos = new Set();
+    function aplicar(el) {
+      const t = TIPOS[el.dataset.lg]; if (!t) return;
+      const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+      if (w < 24 || h < 24) return;
+      if ((t.grande && innerWidth < 760) || w * h > 2400000) { el.style.backdropFilter = ''; emUso.delete(el); return; }
+      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      const id = `lg-${el.dataset.lg}-${w}x${h}x${Math.round(r)}`;
+      if (emUso.get(el) === id) return;
+      if (!feitos.has(id)) { defs.insertAdjacentHTML('beforeend', filtro(id, w, h, r, t)); feitos.add(id); }
+      el.style.backdropFilter = `url(#${id}) saturate(${t.sat})`;
+      emUso.set(el, id);
+    }
+    function faxina() {
+      const vivos = new Set(emUso.values());
+      feitos.forEach((id) => { if (!vivos.has(id)) { document.getElementById(id)?.remove(); feitos.delete(id); } });
+    }
+    const sujos = new Set(); let quadro = 0;
+    const ro = new ResizeObserver((lista) => {
+      lista.forEach((e) => sujos.add(e.target));
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() => { sujos.forEach(aplicar); sujos.clear(); faxina(); });
+    });
+    $$('[data-lg]').forEach((el) => ro.observe(el));
+    document.documentElement.classList.add('refrata');
+  }
+
+  /* ============ 3. seletor de serviços com lente ============ */
+  const trilho = $('.dial-trilho'), lente = $('.lente'), legenda = $('#legenda');
+  const estacoes = $$('.estacao', trilho);
+  let atual = 0, giro = 0;
+  function posicionar() {
+    const b = estacoes[atual];
+    lente.style.width = b.offsetWidth + 'px'; lente.style.height = b.offsetHeight + 'px';
+    lente.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  }
+  function sintonizar(i) {
+    atual = i;
+    estacoes.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    const b = estacoes[i];
+    legenda.innerHTML = '';
+    const forte = document.createElement('strong'); forte.textContent = b.dataset.nome + '.';
+    legenda.append(forte, b.dataset.texto);
+    posicionar();
+  }
+  const parar = () => { clearInterval(giro); giro = 0; };
+  estacoes.forEach((b, i) => {
+    b.addEventListener('click', () => { parar(); legenda.setAttribute('aria-live', 'polite'); sintonizar(i); });
+    b.addEventListener('focus', parar);
+  });
+  trilho.addEventListener('pointerenter', parar);
+  posicionar();
+  new ResizeObserver(posicionar).observe(trilho);
+  if (!calmo) giro = setInterval(() => { if (!document.hidden) sintonizar((atual + 1) % estacoes.length); }, 3800);
+
+  /* ============ 4. grade do portfólio: filtro e lente que aumenta o que está perto do ponteiro ============ */
+  const grade = $('#grade'), apps = $$('.app', grade), filtros = $$('.filtro');
+  let medir = () => {}, soltar = () => {};
+  filtros.forEach((b) => b.addEventListener('click', () => {
+    filtros.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    const tipo = b.dataset.tipo;
+    const antes = new Map(apps.map((a) => [a, a.hidden ? null : a.getBoundingClientRect()]));
+    apps.forEach((a) => { const t = a.dataset.tipo; a.hidden = !(tipo === 'todos' || t === tipo || t === 'sempre'); });
+    medir();
+    if (calmo) return;
+    apps.forEach((a) => { // quem fica desliza até o lugar novo, quem entra cresce
+      if (a.hidden) return;
+      const d = a.getBoundingClientRect(), o = antes.get(a);
+      if (!o) a.animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.3,.45,1)' });
+      else if (Math.abs(o.left - d.left) > 1 || Math.abs(o.top - d.top) > 1) a.animate([{ translate: `${o.left - d.left}px ${o.top - d.top}px` }, { translate: '0px 0px' }], { duration: 460, easing: 'cubic-bezier(.3,1.2,.4,1)' });
+    });
+  }));
+  if (!calmo && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    grade.classList.add('viva'); // não usar a classe lente aqui: ela já é da lente do seletor de serviços
+    const est = apps.map(() => ({ s: 1, x: 0, y: 0, ts: 1, tx: 0, ty: 0 }));
+    let offs = [], passo = 200, rodando = 0;
+    medir = () => {
+      offs = apps.map((a) => a.hidden ? null : [a.offsetLeft + a.offsetWidth / 2, a.offsetTop + a.firstElementChild.offsetHeight / 2]);
+      const v = apps.find((a) => !a.hidden);
+      passo = v ? v.offsetWidth + (parseFloat(getComputedStyle(grade).columnGap) || 24) : 200;
+    };
+    const quadro = () => {
+      let vivo = false;
+      apps.forEach((a, i) => {
+        const t = est[i];
+        t.s += (t.ts - t.s) * .2; t.x += (t.tx - t.x) * .2; t.y += (t.ty - t.y) * .2;
+        if (Math.abs(t.ts - t.s) > .0015 || Math.abs(t.tx - t.x) > .15 || Math.abs(t.ty - t.y) > .15) vivo = true;
+        else { t.s = t.ts; t.x = t.tx; t.y = t.ty; }
+        a.style.setProperty('--s', t.s.toFixed(4)); a.style.setProperty('--dx', t.x.toFixed(2) + 'px'); a.style.setProperty('--dy', t.y.toFixed(2) + 'px');
+        a.style.setProperty('--z', String(Math.round(t.s * 100)));
+      });
+      rodando = vivo ? requestAnimationFrame(quadro) : 0;
+    };
+    const ligar = () => { if (!rodando) rodando = requestAnimationFrame(quadro); };
+    soltar = () => { est.forEach((t) => { t.ts = 1; t.tx = t.ty = 0; }); ligar(); };
+    grade.addEventListener('pointermove', (e) => {
+      const g = grade.getBoundingClientRect(), mx = e.clientX - g.left, my = e.clientY - g.top, R = passo * 2.1;
+      apps.forEach((a, i) => {
+        const o = offs[i], t = est[i];
+        if (!o) { t.ts = 1; t.tx = t.ty = 0; return; }
+        const vx = o[0] - mx, vy = o[1] - my, d = Math.hypot(vx, vy), f = Math.max(0, 1 - d / R), f2 = f * f;
+        t.ts = 1 + .36 * f2;                              // quem está embaixo do ponteiro cresce mais
+        const abre = .42 * Math.min(1, d / passo) * f2;   // os vizinhos abrem espaço
+        t.tx = vx * abre; t.ty = vy * abre;
+      });
+      ligar();
+    }, { passive: true });
+    grade.addEventListener('pointerleave', soltar);
+    medir(); new ResizeObserver(medir).observe(grade);
+  }
+
+  /* ============ 5. luz no vidro e ícone que acompanha o ponteiro ============ */
+  addEventListener('pointermove', (e) => {
+    const v = e.target.closest && e.target.closest('.vidro'); if (!v) return;
+    const r = v.getBoundingClientRect();
+    v.style.setProperty('--px', (e.clientX - r.left) + 'px'); v.style.setProperty('--py', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  const hero = $('.hero'), icone = $('.icone');
+  if (!calmo && matchMedia('(pointer:fine)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = icone.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth * .5)));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight * .5)));
+      icone.style.setProperty('--iy', (dx * 12).toFixed(2) + 'deg'); icone.style.setProperty('--ix', (-dy * 12).toFixed(2) + 'deg');
+      icone.style.setProperty('--gx', (dx * 7).toFixed(1) + 'px'); icone.style.setProperty('--gy', (dy * 7).toFixed(1) + 'px');
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => ['--ix', '--iy', '--gx', '--gy'].forEach((p) => icone.style.removeProperty(p)));
+  }
+  /* ============ 6. ficha do projeto: abre no clique, sem sair da página ============ */
+  const ficha = $('#ficha'), cartao = $('.ficha-cartao', ficha), projetos = apps.filter((a) => a.dataset.nome);
+  const peca = (id) => document.getElementById(id);
+  const NOMES = { f: 'Felipe Spencer', v: 'Victor Spencer' };
+  let aberto = -1, origem = null, ocupado = false;
+  function preencher(i) {
+    const d = projetos[i].dataset; aberto = i; origem = projetos[i].firstElementChild;
+    peca('ficha-tipo').textContent = d.tipoNome; peca('ficha-nome').textContent = d.nome; peca('ficha-oque').textContent = d.oque;
+    const img = peca('ficha-img'); img.src = d.tela; img.alt = 'Tela do projeto ' + d.nome;
+    const quem = peca('ficha-quem'), contas = document.createElement('span'); contas.className = 'ficha-contas'; quem.textContent = '';
+    [...d.quem].forEach((q) => { const b = document.createElement('b'); b.className = 'conta ' + q; b.textContent = q.toUpperCase(); contas.append(b); });
+    quem.append(contas, 'Feito por ' + [...d.quem].map((q) => NOMES[q]).join(' e '));
+    const link = peca('ficha-link');
+    link.hidden = !d.url; peca('ficha-nota').hidden = !d.url; peca('ficha-restrito').hidden = !!d.url;
+    if (d.url) { link.href = d.url; peca('ficha-dominio').textContent = d.dominio; if (window.top === window) link.target = '_blank'; }
+    else link.removeAttribute('href');
+  }
+  const voo = () => { // de onde a ficha sai e pra onde volta: o quadrado clicado
+    const a = origem.getBoundingClientRect(), b = cartao.getBoundingClientRect();
+    if (!a.width || !b.width) return null;
+    return `translate(${(a.left + a.width / 2 - b.left - b.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - b.top - b.height / 2).toFixed(1)}px) scale(${Math.max(.06, a.width / b.width).toFixed(4)})`;
+  };
+  function abrir(i) {
+    if (ocupado || ficha.open) return;
+    preencher(i); ficha.classList.remove('saindo'); ficha.showModal();
+    const de = !calmo && voo();
+    soltar();
+    if (de) cartao.animate([{ transform: de, opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,1.12,.3,1)' });
+  }
+  function fechar() {
+    if (ocupado || !ficha.open) return;
+    const para = !calmo && origem && origem.isConnected && voo();
+    if (!para) { ficha.close(); return; }
+    ocupado = true; ficha.classList.add('saindo');
+    const an = cartao.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .55 }, { transform: para, opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards' });
+    an.onfinish = () => { ficha.close(); an.cancel(); ficha.classList.remove('saindo'); ocupado = false; };
+  }
+  function trocar(dir) { // anterior e próximo, só entre os que estão à mostra
+    const vis = projetos.map((a, i) => (a.hidden ? -1 : i)).filter((i) => i >= 0);
+    if (ocupado || vis.length < 2) return;
+    const k = vis.indexOf(aberto);
+    preencher(vis[((k < 0 ? 0 : k) + dir + vis.length) % vis.length]);
+    if (!calmo) [$('.ficha-tela', ficha), $('.ficha-texto', ficha)].forEach((el) => el.animate([{ opacity: .2, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  }
+  projetos.forEach((a, i) => {
+    a.addEventListener('click', () => abrir(i));
+    a.addEventListener('pointerenter', () => { new Image().src = a.dataset.tela; }, { once: true }); // adianta a tela grande
+  });
+  $('.ficha-fechar', ficha).addEventListener('click', fechar);
+  $$('.ficha-passo', ficha).forEach((b) => b.addEventListener('click', () => trocar(+b.dataset.passo)));
+  ficha.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
+  ficha.addEventListener('click', (e) => { if (e.target === ficha) fechar(); });
+  ficha.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') trocar(1); else if (e.key === 'ArrowLeft') trocar(-1); });
+  // fora do visualizador, links externos abrem em outra aba
+  if (window.top === window) $$('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+})();
+</script>
+</body>
+</html>

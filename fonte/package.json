@@ -1,0 +1,16 @@
+{
+  "name": "webdifusora-fonte",
+  "private": true,
+  "type": "module",
+  "description": "Molde e scripts que montam o index.html do portfólio da Webdifusora",
+  "scripts": {
+    "montar": "node montar.mjs",
+    "logo": "node logo.mjs '{\"wm\":{\"pesoWeb\":700,\"pesoDif\":300},\"onda\":{\"k\":0.36,\"yAlto\":31,\"yBaixo\":69,\"x0\":24,\"x1\":76},\"traco\":10.5,\"escalaWm\":0.5,\"gap\":28}'"
+  },
+  "dependencies": {
+    "@fontsource/martian-mono": "*",
+    "@fontsource/onest": "*",
+    "@fontsource/unbounded": "*",
+    "opentype.js": "^2.0.0"
+  }
+}
