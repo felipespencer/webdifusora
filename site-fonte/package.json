@@ -1,0 +1,17 @@
+{
+  "name": "webdifusora-portfolio-claro",
+  "private": true,
+  "type": "module",
+  "description": "Gera o site claro do portfólio (pasta site/) a partir de projetos.json e das capturas",
+  "scripts": {
+    "capturar": "node capturar.mjs",
+    "montar": "node montar.mjs"
+  },
+  "dependencies": {
+    "@fontsource/martian-mono": "^5.3.1",
+    "@fontsource/onest": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

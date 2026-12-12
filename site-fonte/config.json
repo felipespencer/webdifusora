@@ -1,0 +1,49 @@
+{
+  "_leia": "Dados gerais do site. siteUrl: o endereço final (ex.: https://webdifusora.com.br), sem barra no fim; enquanto for null, o site sai sem canonical, sem og:image e sem sitemap. contato: deixe null o que não existir; telefone aparece como link de ligação, whatsapp como link do wa.me. destaques: até três slugs que aparecem como janelas na abertura.",
+  "siteUrl": "https://www.videodifusora.com.br",
+  "contato": {
+    "email": null,
+    "telefone": "(11) 99728-1694",
+    "whatsapp": null,
+    "instagram": null
+  },
+  "abertura": {
+    "titulo": "Sites, aplicativos e sistemas para instituições, campanhas, artistas e movimentos.",
+    "texto": "Aqui estão alguns dos nossos trabalhos, cada um com a página inicial guardada do jeito que estava no ar e o link para o site original."
+  },
+  "servicos": [
+    [
+      "Sites",
+      "Institucionais, de projeto, de campanha e páginas únicas. Do desenho à publicação no domínio."
+    ],
+    [
+      "Aplicativos",
+      "Apps para celular, do Android instalado ao web app que abre direto do navegador."
+    ],
+    [
+      "Sistemas",
+      "Painéis, áreas com login e ferramentas internas ligadas aos dados de quem usa."
+    ],
+    [
+      "Softwares",
+      "Programas sob medida que rodam no navegador, do editor 3D ao mapeamento de vídeo."
+    ],
+    [
+      "Blogs",
+      "Texto publicado em endereço próprio, com a identidade do projeto."
+    ],
+    [
+      "Vlogs",
+      "Vídeo em série, organizado em página e arquivo próprios."
+    ],
+    [
+      "Fotologs",
+      "Diário de fotos em ordem cronológica, como a web fazia nos anos 2000."
+    ]
+  ],
+  "destaques": [
+    "carmen-silva",
+    "furmiga-dub",
+    "instituto-veadeiros"
+  ]
+}

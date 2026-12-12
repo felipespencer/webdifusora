@@ -37,3 +37,27 @@ A logo sai de `fonte/logo.mjs`, que converte o wordmark em curvas e grava os SVG
 - Contato: a seção está sem e-mail e sem WhatsApp.
 - Projetos do Victor: só Rede Projetemos e Videodifusora estão marcados com ele.
 - Publicar num domínio.
+
+---
+
+## Versão clara (pastas `site/` e `site-fonte/`)
+
+Uma segunda versão do portfólio, em tons claros, que convive com a de cima sem mexer nela. Cada projeto tem uma página própria com a **versão condensada** do site: o retrato da página inicial inteira, no computador (numa janela que rola) e no celular, e o link para o site original quando ele está no ar. Se um site sair do ar, o retrato continua aqui.
+
+- `site/`: o site pronto. É só publicar esta pasta em qualquer hospedagem estática (Vercel, GitHub Pages, HostGator). Usa caminhos relativos e fontes próprias, sem depender do Google Fonts.
+- `site-fonte/projetos.json`: a lista de projetos (nome, tipo, quem fez, endereço, descrição).
+- `site-fonte/config.json`: textos da abertura, serviços, quem faz, contato e o endereço final do site.
+- `site-fonte/capturar.mjs`: tira os retratos com o Edge instalado no computador (Playwright).
+- `site-fonte/montar.mjs`: gera o `site/` a partir disso tudo.
+
+```
+cd site-fonte
+npm install
+npm run capturar                 # todos os retratos (uns 5 minutos)
+npm run capturar -- aquanta      # ou só os que mudaram
+npm run montar                   # gera o site/
+```
+
+Para conferir antes de publicar: `python -m http.server 4173 --directory site` e abra http://localhost:4173.
+
+Quando o domínio estiver definido, preencha `siteUrl` em `config.json` e monte de novo: aí saem o `sitemap.xml`, o canonical e a imagem de compartilhamento.

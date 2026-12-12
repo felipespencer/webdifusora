@@ -1,0 +1,106 @@
+{
+  "instituto-veadeiros": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "projetemos": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "aquanta": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "consulta-mbch-br": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 5851,
+      "cortada": false
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "furmiga-dub": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "eduardo-suplicy": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "carmen-silva": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 7200,
+      "cortada": true
+    },
+    "mobile": {
+      "w": 780,
+      "h": 12800,
+      "cortada": true
+    }
+  },
+  "macarrao": {
+    "data": "2026-12-11",
+    "desktop": {
+      "w": 1440,
+      "h": 3740,
+      "cortada": false
+    },
+    "mobile": {
+      "w": 780,
+      "h": 11516,
+      "cortada": false
+    }
+  }
+}

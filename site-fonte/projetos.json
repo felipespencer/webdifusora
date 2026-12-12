@@ -1,0 +1,82 @@
+{
+  "_leia": "Lista de projetos do portfólio. rotulo: a linha curta que aparece embaixo do nome (de quem é o site). quem: f = Felipe, v = Victor, fv = os dois (não aparece no site, fica só de registro). tipo: site, aplicativo, sistema ou jogo. url: endereço público; deixe null se não houver. capturar: false quando não dá para tirar retrato do site (aí use telaFixa com uma imagem já existente). Depois de mexer aqui, rode `npm run capturar -- <slug>` (só o que mudou) e `npm run montar`. esconder: lista de seletores CSS que somem só na hora do retrato (avisos flutuantes, por exemplo).",
+  "projetos": [
+    {
+      "slug": "projetemos",
+      "nome": "Rede Projetemos",
+      "tipo": "site",
+      "quem": "fv",
+      "url": "https://www.projetemos.org",
+      "oque": "Site da Rede Nacional de Projecionistas Livres, com galeria de projeções, envio de artes e cadastro na rede.",
+      "esconder": [
+        ".aviso-home"
+      ],
+      "rotulo": "Rede de projecionistas"
+    },
+    {
+      "slug": "instituto-veadeiros",
+      "nome": "Instituto Veadeiros",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://www.institutoveadeiros.com.br",
+      "oque": "Site do instituto que atua a partir da Chapada dos Veadeiros, em quatro idiomas, com painel próprio para a equipe publicar notícias e formulários de parceria.",
+      "rotulo": "Instituto ambiental"
+    },
+    {
+      "slug": "aquanta",
+      "nome": "Aquanta",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://aquanta.com.br",
+      "oque": "Site da empresa que estrutura e opera créditos hídricos no Brasil. Saiu do WordPress e virou um site estático, leve e fácil de hospedar.",
+      "rotulo": "Créditos hídricos"
+    },
+    {
+      "slug": "consulta-mbch-br",
+      "nome": "Consulta MBCH-BR",
+      "curto": "Consulta MBCH-BR",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://mchbr.com.br",
+      "oque": "Portal da consulta pública sobre a Metodologia Brasileira de Créditos Hídricos, do Instituto Veadeiros, em português, inglês e espanhol, com os documentos e o arquivo da consulta nacional.",
+      "rotulo": "Consulta pública"
+    },
+    {
+      "slug": "furmiga-dub",
+      "nome": "Furmiga Dub & Seu Bando",
+      "curto": "Furmiga Dub",
+      "tipo": "site",
+      "quem": "fv",
+      "url": "https://furmigadub.com",
+      "oque": "Site do grupo de João Pessoa, com vídeos ao vivo, lançamentos, agenda de shows e o SoundCloud tocando direto da página.",
+      "rotulo": "Grupo musical"
+    },
+    {
+      "slug": "eduardo-suplicy",
+      "nome": "Eduardo Suplicy",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://www.suplicydeputado.com.br",
+      "oque": "Site de Eduardo Suplicy, deputado estadual de São Paulo, feito para a campanha de 2026, com propostas, notícias, filtro de foto e moldura para as redes.",
+      "rotulo": "Deputado estadual"
+    },
+    {
+      "slug": "carmen-silva",
+      "nome": "Carmen Silva",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://www.carmensilva.com.br",
+      "oque": "Site da campanha de Carmen Silva, fundadora do Movimento Sem-Teto do Centro, a deputada estadual por São Paulo em 2026.",
+      "rotulo": "Campanha eleitoral"
+    },
+    {
+      "slug": "macarrao",
+      "nome": "Macarrão 1326",
+      "tipo": "site",
+      "quem": "v",
+      "url": "https://macarrao1326.com.br",
+      "oque": "Site da campanha de Macarrão a deputado federal por São Paulo em 2026. Um protótipo de 26 MB virou um site leve, pronto para hospedagem compartilhada.",
+      "rotulo": "Campanha eleitoral"
+    }
+  ]
+}
